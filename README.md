@@ -79,12 +79,13 @@ Unit tests cover the pure logic in `sht30_core`. They need no sensor or I2C bus.
 |------|--------|
 | `test_crc8_datasheet_vector` | CRC of `0xBE 0xEF` equals `0x92` (datasheet vector) |
 | `test_parse_valid_frame` | known frame gives 24.11 °C and 64.80 %RH |
-| `test_parse_corrupted_frame_returns_eio` | CRC mismatch is rejected with `-EIO` |
+| `test_parse_corrupted_frame_returns_eio` | bad temperature data (first CRC mismatch) is rejected with `-EIO` |
+| `test_parse_corrupted_frame_returns_eio_second_CRC` | bad humidity CRC (second CRC mismatch) is rejected with `-EIO` |
 
 Run on the DK: add `tests/sht30` as a separate application, build it for
 `nrf54l15dk/nrf54l15/cpuapp`, flash, and read the result on the second serial port.
 
-![ZTest results](docs/test_log.png)
+![ZTest results](docs/test_logv2.png)
 
 ## Status
 

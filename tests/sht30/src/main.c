@@ -32,3 +32,13 @@ ZTEST(sht30_core, test_parse_corrupted_frame_returns_eio)
 
     zassert_equal(ret, -EIO, "corrupted frame should return -EIO");
 }
+
+ZTEST(sht30_core, test_parse_bad_humidity_crc_returns_eio)
+{
+    const uint8_t frame[6] = { 0x65, 0x19, 0x68, 0xA5, 0xE6, 0x6F };
+    int32_t t, rh;
+
+    int ret = sht30_parse_frame(frame, &t, &rh);
+
+    zassert_equal(ret, -EIO, "corrupted frame (second CRC) should return -EIO");
+}

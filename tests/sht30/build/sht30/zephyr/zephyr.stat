@@ -8,9 +8,9 @@ ELF Header:
   Type:                              EXEC (Executable file)
   Machine:                           ARM
   Version:                           0x1
-  Entry point address:               0x1801
+  Entry point address:               0x1851
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          1694228 (bytes into file)
+  Start of section headers:          1695700 (bytes into file)
   Flags:                             0x5000200, Version5 EABI, soft-float ABI
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -23,41 +23,41 @@ Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
   [ 1] rom_start         PROGBITS        00000000 000120 00047c 00  AX  0   0  4
-  [ 2] text              PROGBITS        0000047c 00059c 008fd0 00  AX  0   0  4
-  [ 3] .ARM.exidx        ARM_EXIDX       0000944c 00956c 000008 00  AL  2   0  4
-  [ 4] initlevel         PROGBITS        00009454 009574 000060 00   A  0   0  4
-  [ 5] device_area       PROGBITS        000094b4 0095d4 00008c 00   A  0   0  4
-  [ 6] sw_isr_table      PROGBITS        00009540 009660 000878 00   A  0   0  4
-  [ 7] gpio_driver_[...] PROGBITS        00009db8 009ed8 000024 00   A  0   0  4
-  [ 8] clock_contro[...] PROGBITS        00009ddc 009efc 00001c 00   A  0   0  4
-  [ 9] uart_driver_[...] PROGBITS        00009df8 009f18 00000c 00   A  0   0  4
-  [10] ztest             PROGBITS        00009e04 009f24 000060 00  WA  0   0  4
-  [11] log_const_area    PROGBITS        00009e64 009f84 000050 00   A  0   0  4
-  [12] zephyr_dbg_info   PROGBITS        00009eb4 009fd4 000044 00   A  0   0  4
-  [13] tbss              NOBITS          00009ef8 00a018 000004 00 WAT  0   0  4
-  [14] rodata            PROGBITS        00009f00 00a020 00239c 00   A  0   0 16
-  [15] NRF_KMU_RESE[...] NOBITS          20000000 00c630 000060 00  WA  0   0  1
-  [16] .ramfunc          PROGBITS        20000060 00c630 000000 00   W  0   0  1
-  [17] datas             PROGBITS        20000060 00c3c0 000201 00  WA  0   0  8
-  [18] device_states     PROGBITS        20000261 00c5c1 00000f 00  WA  0   0  1
-  [19] k_mutex_area      PROGBITS        20000270 00c5d0 00003c 00  WA  0   0  4
-  [20] k_event_area      PROGBITS        200002ac 00c60c 000020 00  WA  0   0  4
-  [21] .comment          PROGBITS        00000000 00c630 00001f 01  MS  0   0  1
-  [22] .debug_aranges    PROGBITS        00000000 00c650 002640 00      0   0  8
-  [23] .debug_info       PROGBITS        00000000 00ec90 0c5fa8 00      0   0  1
-  [24] .debug_abbrev     PROGBITS        00000000 0d4c38 013ce2 00      0   0  1
-  [25] .debug_line       PROGBITS        00000000 0e891a 03c36b 00      0   0  1
-  [26] .debug_frame      PROGBITS        00000000 124c88 006204 00      0   0  4
-  [27] .debug_str        PROGBITS        00000000 12ae8c 0148f7 01  MS  0   0  1
-  [28] .debug_loc        PROGBITS        00000000 13f783 041ffe 00      0   0  1
-  [29] .debug_ranges     PROGBITS        00000000 181781 008e60 00      0   0  1
-  [30] .ARM.attributes   ARM_ATTRIBUTES  00000000 18a5e1 000038 00      0   0  1
-  [31] .last_section     PROGBITS        0000c508 00c62c 000004 00  WA  0   0  4
-  [32] bss               NOBITS          200002d0 00c630 000879 00  WA  0   0  8
-  [33] noinit            NOBITS          20000b50 00c630 001940 00  WA  0   0  8
-  [34] .symtab           SYMTAB          00000000 18a61c 009b80 10     35 1217  4
-  [35] .strtab           STRTAB          00000000 19419c 0096bc 00      0   0  1
-  [36] .shstrtab         STRTAB          00000000 19d858 0001ba 00      0   0  1
+  [ 2] text              PROGBITS        0000047c 00059c 009020 00  AX  0   0  4
+  [ 3] .ARM.exidx        ARM_EXIDX       0000949c 0095bc 000008 00  AL  2   0  4
+  [ 4] initlevel         PROGBITS        000094a4 0095c4 000060 00   A  0   0  4
+  [ 5] device_area       PROGBITS        00009504 009624 00008c 00   A  0   0  4
+  [ 6] sw_isr_table      PROGBITS        00009590 0096b0 000878 00   A  0   0  4
+  [ 7] gpio_driver_[...] PROGBITS        00009e08 009f28 000024 00   A  0   0  4
+  [ 8] clock_contro[...] PROGBITS        00009e2c 009f4c 00001c 00   A  0   0  4
+  [ 9] uart_driver_[...] PROGBITS        00009e48 009f68 00000c 00   A  0   0  4
+  [10] ztest             PROGBITS        00009e54 009f74 000074 00  WA  0   0  4
+  [11] log_const_area    PROGBITS        00009ec8 009fe8 000050 00   A  0   0  4
+  [12] zephyr_dbg_info   PROGBITS        00009f18 00a038 000044 00   A  0   0  4
+  [13] tbss              NOBITS          00009f5c 00a07c 000004 00 WAT  0   0  4
+  [14] rodata            PROGBITS        00009f60 00a080 002440 00   A  0   0 16
+  [15] NRF_KMU_RESE[...] NOBITS          20000000 00c730 000060 00  WA  0   0  1
+  [16] .ramfunc          PROGBITS        20000060 00c730 000000 00   W  0   0  1
+  [17] datas             PROGBITS        20000060 00c4c0 000201 00  WA  0   0  8
+  [18] device_states     PROGBITS        20000261 00c6c1 00000f 00  WA  0   0  1
+  [19] k_mutex_area      PROGBITS        20000270 00c6d0 00003c 00  WA  0   0  4
+  [20] k_event_area      PROGBITS        200002ac 00c70c 000020 00  WA  0   0  4
+  [21] .comment          PROGBITS        00000000 00c730 00001f 01  MS  0   0  1
+  [22] .debug_aranges    PROGBITS        00000000 00c750 002648 00      0   0  8
+  [23] .debug_info       PROGBITS        00000000 00ed98 0c611d 00      0   0  1
+  [24] .debug_abbrev     PROGBITS        00000000 0d4eb5 013ce2 00      0   0  1
+  [25] .debug_line       PROGBITS        00000000 0e8b97 03c3c4 00      0   0  1
+  [26] .debug_frame      PROGBITS        00000000 124f5c 00621c 00      0   0  4
+  [27] .debug_str        PROGBITS        00000000 12b178 0149e3 01  MS  0   0  1
+  [28] .debug_loc        PROGBITS        00000000 13fb5b 04203e 00      0   0  1
+  [29] .debug_ranges     PROGBITS        00000000 181b99 008e80 00      0   0  1
+  [30] .ARM.attributes   ARM_ATTRIBUTES  00000000 18aa19 000038 00      0   0  1
+  [31] .last_section     PROGBITS        0000c60c 00c72c 000004 00  WA  0   0  4
+  [32] bss               NOBITS          200002d0 00c730 00088d 00  WA  0   0  8
+  [33] noinit            NOBITS          20000b60 00c730 001940 00  WA  0   0  8
+  [34] .symtab           SYMTAB          00000000 18aa54 009c10 10     35 1225  4
+  [35] .strtab           STRTAB          00000000 194664 0097b3 00      0   0  1
+  [36] .shstrtab         STRTAB          00000000 19de17 0001ba 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -66,12 +66,12 @@ Key to Flags:
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  ARM_EXIDX      0x00956c 0x0000944c 0x0000944c 0x00008 0x00008 R   0x4
-  LOAD           0x000120 0x00000000 0x00000000 0x0c29c 0x0c29c RWE 0x10
-  LOAD           0x00c3c0 0x20000060 0x0000c29c 0x0026c 0x0026c RW  0x8
-  LOAD           0x00c62c 0x0000c508 0x0000c508 0x00004 0x00004 RW  0x4
-  LOAD           0x000000 0x20000000 0x20000000 0x00000 0x02490 RW  0x8
-  TLS            0x00a018 0x00009ef8 0x00009ef8 0x00000 0x00004 R   0x4
+  ARM_EXIDX      0x0095bc 0x0000949c 0x0000949c 0x00008 0x00008 R   0x4
+  LOAD           0x000120 0x00000000 0x00000000 0x0c3a0 0x0c3a0 RWE 0x10
+  LOAD           0x00c4c0 0x20000060 0x0000c3a0 0x0026c 0x0026c RW  0x8
+  LOAD           0x00c72c 0x0000c60c 0x0000c60c 0x00004 0x00004 RW  0x4
+  LOAD           0x000000 0x20000000 0x20000000 0x00000 0x024a0 RW  0x8
+  TLS            0x00a07c 0x00009f5c 0x00009f5c 0x00000 0x00004 R   0x4
   GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
 
  Section to Segment mapping:
