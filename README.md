@@ -1,71 +1,113 @@
-# ble-sensor-node
+# BLE sensor node (nRF54L15 DK, Zephyr)
 
-Battery-powered BLE environmental sensor node on the nRF54L15 DK, built with Zephyr RTOS (nRF Connect SDK).
-
-## Goal
-
-Read temperature and humidity from an SHT30 over I2C using a driver written from the datasheet, and expose the data over BLE through a custom GATT service with notifications.
+Battery-friendly sensor node built on the nRF54L15 DK with Zephyr (nRF Connect SDK v3.4.2).
+It reads temperature and humidity from a Sensirion SHT30 over I2C using a **custom driver
+written from the datasheet**. The next stage adds BLE advertising and a custom GATT service
+with notifications.
 
 ## Hardware
 
-- Board: nRF54L15 DK (PCA10156 v1.0.0), build target `nrf54l15dk/nrf54l15/cpuapp`
-- Sensor: SHT30 breakout, I2C address `<0x44 or 0x45>`
-- Wiring: SCL on P1.11, SDA on P1.12 (`i2c22`), VCC on VDD:IO, GND on GND
-- VDD set to 3.3 V in nRF Connect Board Configurator
+- nRF54L15 DK (PCA10156 v1.0.0)
+- SHT30 breakout module (I2C address `0x44`)
 
-![Hardware setup](docs/sht30_logs.png)
+| SHT30 | DK |
+|-------|----|
+| SCL   | P1.11 |
+| SDA   | P1.12 |
+| VCC   | VDD (3.3 V) |
+| GND   | GND |
+
+The DK supply is set to **3.3 V** in the nRF Connect Board Configurator (the default is 1.8 V).
+Internal pull-ups are enabled on both I2C lines.
 
 ## Software
 
-- nRF Connect SDK v3.4.2 LTS, Zephyr RTOS
-- VS Code with the nRF Connect extension
-- Custom devicetree binding for the sensor (`dts/bindings/nyxano,sht30.yaml`)
-- Own SHT30 driver code (`src/sht30.c`, `src/sht30.h`):
-  - single-shot measurement, high repeatability, clock stretching disabled
-  - CRC-8 check of both data words (polynomial 0x31, init 0xFF), verified against the datasheet test vector (0xBEEF gives 0x92)
-  - integer math only: values in hundredths of °C and %RH, frame rejected on CRC mismatch
-- Measurement loop in `main.c`: one reading per second
+The driver talks to the sensor directly over I2C (`i2c22` in the Devicetree):
+
+- soft reset (`0x30A2`)
+- single-shot measurement, high repeatability, clock stretching disabled (`0x2400`)
+- 6-byte response: temperature, CRC, humidity, CRC
+- CRC-8 check (polynomial `0x31`, init `0xFF`) on both values
+- results in hundredths (`2590` = 25.90 °C) using integer math only, no floating point
+
+### Design: pure logic is separated from hardware access
+
+| Module | Role | How it is tested |
+|--------|------|------------------|
+| `sht30_core` | CRC, frame validation, conversion. No Zephyr drivers. | Unit tests (no sensor needed) |
+| `sht30` | I2C commands, delays, reading the sensor | On the DK with a real sensor |
+
+This follows the dual-targeting idea from James Grenning, *Test-Driven Development for
+Embedded C* (chapter 5): keep logic independent of the hardware so it can be tested fast, and
+test the hardware-facing "last inch" on the real board.
 
 ## Project layout
 
 | Path | Purpose |
-|---|---|
-| `src/main.c` | Application: measurement loop and console output |
-| `src/sht30.c`, `src/sht30.h` | SHT30 driver: init, CRC-8, read and conversion |
-| `prj.conf` | Kconfig options (e.g. `CONFIG_I2C=y`) |
-| `boards/nrf54l15dk_nrf54l15_cpuapp.overlay` | Devicetree overlay: LED alias, `i2c22` pins, SHT30 node |
-| `dts/bindings/nyxano,sht30.yaml` | Devicetree binding for the SHT30 |
+|------|---------|
+| `src/main.c` | Application: init, read once per second, print |
+| `src/sht30.c`, `src/sht30.h` | I2C driver layer |
+| `src/sht30_core.c`, `src/sht30_core.h` | Pure logic (CRC-8, frame parsing) |
+| `boards/nrf54l15dk_nrf54l15_cpuapp.overlay` | I2C pins and the SHT30 node |
+| `dts/bindings/nyxano,sht30.yaml` | Devicetree binding for the sensor |
+| `tests/sht30/` | ZTest unit tests for `sht30_core` |
+| `docs/` | Screenshots |
+| `prj.conf`, `CMakeLists.txt` | Kconfig and build configuration |
 
 ## Build and flash
 
-1. Open the project in VS Code with the nRF Connect extension and SDK v3.4.2.
-2. Build configuration: board target `nrf54l15dk/nrf54l15/cpuapp`, build directory `build`.
-3. Build and flash. Console output is on the second virtual serial port of the DK (115200 baud).
+1. Open the project in VS Code with the nRF Connect extension.
+2. Add a build configuration for `nrf54l15dk/nrf54l15/cpuapp`.
+3. Build (use **Pristine Build** after adding or removing files, overlays or bindings).
+4. Flash.
+5. Open the second serial port of the DK (115200 baud) to see the output.
 
 ## Example output
 
 ```
-T = 26.98 C, RH = 56.27 %
-T = 26.96 C, RH = 56.06 %
-T = 26.94 C, RH = 55.85 %
+T = 25.90 C, RH = 53.20 %
+T = 25.91 C, RH = 53.18 %
 ```
 
-Touching the sensor with a finger makes both values rise (about 31 °C and 75 %RH), which confirms real measurements.
+![Sensor output](docs/sht30_logs.png)
+
+## Tests
+
+Unit tests cover the pure logic in `sht30_core`. They need no sensor or I2C bus.
+
+| Test | Checks |
+|------|--------|
+| `test_crc8_datasheet_vector` | CRC of `0xBE 0xEF` equals `0x92` (datasheet vector) |
+| `test_parse_valid_frame` | known frame gives 24.11 °C and 64.80 %RH |
+| `test_parse_corrupted_frame_returns_eio` | CRC mismatch is rejected with `-EIO` |
+
+Run on the DK: add `tests/sht30` as a separate application, build it for
+`nrf54l15dk/nrf54l15/cpuapp`, flash, and read the result on the second serial port.
+
+![ZTest results](docs/test_log.png)
 
 ## Status
 
-- [x] Environment, build and flash (blinky)
-- [x] Devicetree overlay: `led0` alias redirected to `led1`
-- [x] SHT30 node on `i2c22` with own binding, ACK confirmed (soft reset)
-- [x] CRC-8 with datasheet test vector
-- [x] Temperature and humidity read (single shot, CRC check, conversion)
-- [x] Sensor code split into `sht30.c` / `sht30.h`
-- [ ] Unit tests (Twister / ZTest)
-- [ ] BLE advertising and custom GATT service
+- [x] Environment and first build (blinky)
+- [x] Devicetree overlay and alias
+- [x] SHT30 node, binding and I2C ACK
+- [x] CRC-8 and temperature/humidity read
+- [x] Driver split into `sht30.c` / `sht30.h`
+- [x] Pure logic split into `sht30_core`
+- [x] Unit tests (ZTest on the DK)
+- [ ] Unit tests on `native_sim` with Twister
+- [ ] BLE advertising
+- [ ] Custom GATT service with notifications
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+|---------|--------------|
+| `sht30 init failed: -5` | No ACK from the sensor: check SDA/SCL wiring, 3.3 V supply, I2C address in the overlay |
+| `read failed: -5` | I2C error or CRC mismatch on the received frame |
+| Build does not pick up new files | Run **Pristine Build** |
 
 ## Notes
 
-- Zephyr code finds hardware through devicetree aliases (e.g. `DT_ALIAS(led0)`), while a node label (e.g. `led1`) names one specific node. My overlay points the `led0` alias at the `led1` node, so a different LED blinks without any change in `main.c`.
-- I2C returned `-5` (`-EIO`) at first, which means the sensor did not ACK. The cause was SDA wired to the wrong header pin. After fixing it, the soft reset command returned 0.
-- A new file (overlay, binding, source file in `CMakeLists.txt`) needs a pristine build, because CMake only finds new files during configuration. Editing existing files is picked up by a normal build.
-- The driver functions return a status code and hand results back through pointers, so a CRC error (`-EIO`) can be told apart from a valid reading.
+- The DK exposes two virtual serial ports. The application console is the second one.
+- P1.02 and P1.03 are NFC pins and are not used for I2C.

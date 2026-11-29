@@ -1,0 +1,8 @@
+tests:
+  sht30.core:
+    platform_allow:
+      - native_sim
+      - nrf54l15dk/nrf54l15/cpuapp
+    integration_platforms:
+      - native_sim
+    tags: sht30

@@ -1,0 +1,13 @@
+# Target labels
+ sht30
+# Source files and their labels
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/CMakeFiles/sht30
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/CMakeFiles/sht30.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/CMakeFiles/sht30-complete.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-build.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-configure.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-download.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-install.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-mkdir.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-patch.rule
+C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-update.rule

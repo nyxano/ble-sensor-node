@@ -1,0 +1,7 @@
+default: sht30
+build_dir: C:/dev_nrf54/ble-sensor-node/tests/sht30/build
+domains:
+  - name: sht30
+    build_dir: C:/dev_nrf54/ble-sensor-node/tests/sht30/build/sht30
+flash_order:
+  - sht30

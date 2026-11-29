@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/CMakeFiles/sht30"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/CMakeFiles/sht30.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/CMakeFiles/sht30-complete.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-build.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-configure.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-download.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-install.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-mkdir.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-patch.rule"
+		},
+		{
+			"file" : "C:/dev_nrf54/ble-sensor-node/tests/sht30/build/_sysbuild/sysbuild/images/sht30-prefix/src/sht30-stamp/sht30-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"sht30"
+		],
+		"name" : "sht30"
+	}
+}
