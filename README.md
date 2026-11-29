@@ -85,6 +85,7 @@ Unit tests cover the pure logic in `sht30_core`. They need no sensor or I2C bus.
 Run on the DK: add `tests/sht30` as a separate application, build it for
 `nrf54l15dk/nrf54l15/cpuapp`, flash, and read the result on the second serial port.
 
+
 ![ZTest results](docs/test_logv2.png)
 
 ## Status
