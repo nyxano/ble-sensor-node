@@ -2,31 +2,9 @@
 #include <zephyr/drivers/i2c.h>
 #include <errno.h>
 #include "sht30.h"
+#include "sht30_core.h"
 
 static const struct i2c_dt_spec sht = I2C_DT_SPEC_GET(DT_NODELABEL(sht30));
-int sht30_read(int32_t *temp_c100, int32_t *rh_c100);
-static uint8_t crc8(const uint8_t *data, size_t len);
-static int sht30_read_raw(uint8_t buf[6]);
-int sht30_init(void);
-
-static uint8_t crc8(const uint8_t *data, size_t len)
-{
-    uint8_t crc = 0xFF;
-
-    for (size_t i = 0; i < len; i++) {
-        crc ^= data[i];
-
-        for (int bit = 0; bit < 8; bit++) {
-            if (crc & 0x80) {
-                crc = (uint8_t)((crc << 1) ^ 0x31);
-            } else {
-                crc = (uint8_t)(crc << 1);
-            }
-        }
-    }
-
-    return crc;
-}
 
 static int sht30_read_raw(uint8_t buf[6])
 {
@@ -69,15 +47,5 @@ int sht30_read(int32_t *temp_c100, int32_t *rh_c100)
         return ret;
     }
 
-    if (crc8(&buf[0], 2) != buf[2] || crc8(&buf[3], 2) != buf[5]) {
-        return -EIO;                        /* corrupted frame */
-    }
-
-    uint16_t raw_t  = ((uint16_t)buf[0] << 8) | buf[1];
-    uint16_t raw_rh = ((uint16_t)buf[3] << 8) | buf[4];
-
-    *temp_c100 = -4500 + (int32_t)((17500 * (int64_t)raw_t) / 65535);
-    *rh_c100   = (int32_t)((10000 * (int64_t)raw_rh) / 65535);
-
-    return 0;
+    return sht30_parse_frame(buf, temp_c100, rh_c100);
 }

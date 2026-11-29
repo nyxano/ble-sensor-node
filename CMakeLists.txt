@@ -6,3 +6,4 @@ project(blinky)
 
 target_sources(app PRIVATE src/main.c)
 target_sources(app PRIVATE src/sht30.c)
+target_sources(app PRIVATE src/sht30_core.c)
