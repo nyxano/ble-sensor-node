@@ -1,10 +1,15 @@
 #include <zephyr/kernel.h>
 #include <stdlib.h>
 #include "sht30.h"
+#include "ble.h"
 
 int main(void)
 {
     int ret = sht30_init();
+    int err = ble_init();
+    if (err) {
+    printk("BLE init failed: %d\n", err);
+    }
     if (ret < 0) {
         printk("sht30 init failed: %d\n", ret);
         return 0;
