@@ -9,4 +9,5 @@ target_sources(app PRIVATE
     src/test_ble_payload.c
     ../../src/sht30_core.c
     ../../src/ble_payload.c
+    ../../src/sensor_service.c
 )

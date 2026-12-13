@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "sht30.h"
 #include "ble.h"
+#include "sensor_service.h"
 
 int main(void)
 {
@@ -23,6 +24,11 @@ int main(void)
             printk("T = %s%d.%02d C, RH = %d.%02d %%\n",
                    t < 0 ? "-" : "", abs(t) / 100, abs(t) % 100,
                    rh / 100, rh % 100);
+
+            int ble_err = sensor_service_update(t, rh);
+            if (ble_err) {
+                printk("BLE update failed: %d\n", ble_err);
+            }
         } else {
             printk("read failed: %d\n", ret);
         }
